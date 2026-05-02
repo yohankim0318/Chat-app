@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Events</title>
+    <a href="/create">Create Event</a>
+    <a href="/events">View Events</a>
+</head>
+<body>
+
+    <h2>All Events</h2>
+
+    <ul>
+        {% for event in events %}
+            <li>
+                <b>{{ event.title }}</b><br>
+                {{ event.description }}<br>
+                {{ event.date }} | {{ event.location }}<br><br>
+    
+                <form action="/register" method="post">
+                    <input type="hidden" name="event_id" value="{{ event.id }}">
+                    <button type="submit">Register</button>
+                </form>
+    
+            </li>
+            <br>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
